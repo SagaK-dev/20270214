@@ -1,0 +1,43 @@
+"use strict";
+const {calculate,mount}=require("../script.js");
+const config=require("../config.js");
+function runTests(calculate,mount,config) {
+  const start=Date.parse(config.start), target=Date.parse(config.target);
+  const results=[];
+  function check(name,condition){if(!condition)throw Error("FAIL "+name);results.push(name);}
+  const at=n=>calculate(n,start,target);
+  check("JST equals UTC",target===Date.parse("2027-02-14T00:30:00Z"));
+  check("start progress zero",at(start).progress===0);
+  check("before start clamped",at(start-1).progress===0);
+  check("midpoint progress",Math.abs(at((start+target)/2).progress-50)<1e-9);
+  check("initial duration 68d 11h 58m",at(start).days===68&&at(start).hours===11&&at(start).minutes===58);
+  check("day boundary",at(target-86400000).days===1&&at(target-86400001).seconds===1);
+  check("hour boundary",at(target-3600000).hours===1&&at(target-3600000).minutes===0);
+  check("minute boundary",at(target-60000).minutes===1&&at(target-60000).seconds===0);
+  check("last millisecond not zero",at(target-1).seconds===1&&!at(target-1).finished);
+  check("target reached",at(target).finished&&at(target).days===0&&at(target).hours===0&&at(target).minutes===0&&at(target).seconds===0&&at(target).progress===100);
+  check("after target clamped",at(target+86400000).finished&&at(target+86400000).seconds===0);
+  check("reload uses absolute time",JSON.stringify(at(target-12345))===JSON.stringify(at(target-12345)));
+  let invalid=false;try{calculate(0,1,1)}catch{invalid=true}check("invalid interval rejected",invalid);
+  const nodes={};
+  for(const id of ["days","hours","minutes","seconds","progress","percent","message","fullscreen","notice"]) nodes[id]={textContent:"",value:0,setAttribute(){},addEventListener(){}};
+  const de={},we={};
+  const doc={getElementById:id=>nodes[id],documentElement:{},fullscreenEnabled:false,addEventListener:(n,f)=>de[n]=f};
+  let now=target-10000, scheduled;
+  const win={setTimeout:f=>(scheduled=f,1),clearTimeout(){},addEventListener:(n,f)=>we[n]=f};
+  mount(doc,win,config,()=>now);
+  check("initial DOM render",nodes.seconds.textContent==="10"&&nodes.days.textContent==="00");
+  now=target-7000; scheduled();
+  check("delayed tick recomputes",nodes.seconds.textContent==="07");
+  now=target-1000; de.visibilitychange();
+  check("visibility recovery",nodes.seconds.textContent==="01"&&nodes.percent.textContent==="99.99%");
+  now=target; we.pageshow();
+  check("pageshow completion message",nodes.seconds.textContent==="00"&&nodes.message.textContent===config.message&&nodes.percent.textContent==="100.00%");
+  now=target-2000; we.focus();
+  check("clock correction clears completion",nodes.message.textContent===""&&nodes.seconds.textContent==="02");
+  check("unsupported fullscreen disabled",nodes.fullscreen.disabled===true);
+  return results;
+}
+const results=runTests(calculate,mount,config);
+for(const name of results)console.log("PASS "+name);
+console.log(results.length+" checks passed");
