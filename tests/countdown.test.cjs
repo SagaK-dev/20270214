@@ -17,7 +17,7 @@ function runTests(calculate,mount,config) {
   check("last millisecond not zero",at(target-1).seconds===1&&!at(target-1).finished);
   check("target reached",at(target).finished&&at(target).days===0&&at(target).hours===0&&at(target).minutes===0&&at(target).seconds===0&&at(target).progress===100);
   check("after target clamped",at(target+86400000).finished&&at(target+86400000).seconds===0);
-  check("reload uses absolute time",JSON.stringify(at(target-12345))===JSON.stringify(at(target-12345)));
+  check("fractional second conversion",at(target-12345).seconds===13&&at(target-12345).minutes===0);
   let invalid=false;try{calculate(0,1,1)}catch{invalid=true}check("invalid interval rejected",invalid);
   const nodes={};
   for(const id of ["days","hours","minutes","seconds","progress","percent","message","fullscreen","notice"]) nodes[id]={textContent:"",value:0,setAttribute(){},addEventListener(){}};
@@ -36,6 +36,9 @@ function runTests(calculate,mount,config) {
   now=target-2000; we.focus();
   check("clock correction clears completion",nodes.message.textContent===""&&nodes.seconds.textContent==="02");
   check("unsupported fullscreen disabled",nodes.fullscreen.disabled===true);
+  now=target-12345;
+  mount(doc,win,config,()=>now);
+  check("fresh mount reads current absolute time",nodes.seconds.textContent==="13"&&nodes.message.textContent==="");
   return results;
 }
 const results=runTests(calculate,mount,config);

@@ -2,7 +2,7 @@
 
 ## 実行結果
 
-開発時のJavaScript実行環境で calculate / mount と同一の関数定義を使用し、模擬DOMを含む次の19項目を実行して全件成功した。Node.js上でのファイル読み込み・実ブラウザテストはこの記録には含まれない。
+GitHubから読み戻した script.js / config.js と修正後のテストファイルをJavaScript実行環境でコンパイル・実行し、模擬DOMを含む20項目すべてが成功した。Node.js上でのファイル読み込み・実ブラウザテストはこの記録には含まれない。
 
 - PASS: JST equals UTC
 - PASS: start progress zero
@@ -15,7 +15,7 @@
 - PASS: last millisecond not zero
 - PASS: target reached
 - PASS: after target clamped
-- PASS: reload uses absolute time
+- PASS: fractional second conversion
 - PASS: invalid interval rejected
 - PASS: initial DOM render
 - PASS: delayed tick recomputes
@@ -23,8 +23,11 @@
 - PASS: pageshow completion message
 - PASS: clock correction clears completion
 - PASS: unsupported fullscreen disabled
+- PASS: fresh mount reads current absolute time
 
 ## コードレビュー
+
+初回レビュー後、再読み込みのテストが同一入力の自己比較だったため、具体的な期待値と再マウントによる検証に置き換えた。
 
 - 端末のタイムゾーンによる解釈差を避けるため ISO 8601 オフセットを明示。
 - 残り1msでも0秒を表示しないように切り上げ。
