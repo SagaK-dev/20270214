@@ -2,13 +2,15 @@
 
 ## 実行結果
 
-GitHubから読み戻した script.js / config.js と修正後のテストファイルをJavaScript実行環境でコンパイル・実行し、模擬DOMを含む20項目すべてが成功した。Node.js上でのファイル読み込み・実ブラウザテストはこの記録には含まれない。
+GitHubから読み戻した script.js と起算日時変更後の config.js / テストファイルをJavaScript実行環境でコンパイル・実行し、模擬DOMを含む22項目すべてが成功した。Node.js上でのファイル読み込み・実ブラウザテストはこの記録には含まれない。
 
 - PASS: JST equals UTC
 - PASS: start progress zero
 - PASS: before start clamped
 - PASS: midpoint progress
-- PASS: initial duration 68d 11h 58m
+- PASS: previous exam start JST equals UTC
+- PASS: initial duration 371 days
+- PASS: one day elapsed progress
 - PASS: day boundary
 - PASS: hour boundary
 - PASS: minute boundary
@@ -43,4 +45,6 @@ GitHubから読み戻した script.js / config.js と修正後のテストファ
 - Chrome / Edge / Firefox / Safari 実機互換性、iOS / Android
 - 画面幅別の実レンダリング、フォントの実機表示、スクリーンリーダー
 - GitHub Pagesの公開設定・配信確認
-- 端末時計の正確性と試験日程の公式確認
+- 端末時計の正確性
+
+起算日・開始時刻は国立高専機構の入試基本情報および沼津高専令和8年度学生募集要項で確認済み。目標日は機構の令和9年度本試験日と一致。目標の開始時刻は指定値を維持。

@@ -10,7 +10,9 @@ function runTests(calculate,mount,config) {
   check("start progress zero",at(start).progress===0);
   check("before start clamped",at(start-1).progress===0);
   check("midpoint progress",Math.abs(at((start+target)/2).progress-50)<1e-9);
-  check("initial duration 68d 11h 58m",at(start).days===68&&at(start).hours===11&&at(start).minutes===58);
+  check("previous exam start JST equals UTC",start===Date.parse("2026-02-08T00:30:00Z"));
+  check("initial duration 371 days",target-start===371*86400000&&at(start).days===371&&at(start).hours===0&&at(start).minutes===0&&at(start).seconds===0);
+  check("one day elapsed progress",Math.abs(at(start+86400000).progress-100/371)<1e-9);
   check("day boundary",at(target-86400000).days===1&&at(target-86400001).seconds===1);
   check("hour boundary",at(target-3600000).hours===1&&at(target-3600000).minutes===0);
   check("minute boundary",at(target-60000).minutes===1&&at(target-60000).seconds===0);
