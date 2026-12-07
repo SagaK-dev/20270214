@@ -229,3 +229,22 @@ test("fullscreen rejection restores the control", async () => {
   assert.equal(button.attributes["aria-pressed"], "false");
   assert.ok(f.nodes.get("notice").textContent);
 });
+
+test("mixed time units preserve their individual values", () => {
+  const remaining = (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000;
+  const state = at(target - remaining);
+  assert.deepEqual([state.days, state.hours, state.minutes, state.seconds], [2, 3, 4, 5]);
+});
+
+test("rendered progress matches the midpoint and pre-start boundary", async () => {
+  const f = createFixture();
+  let now = start + (target - start) / 2;
+  const stop = startCountdown(f.document, f.window, config, () => now);
+  assert.equal(f.nodes.get("progress").value, 50);
+  assert.equal(f.nodes.get("percent").textContent, "50.00%");
+  now = start - 1000;
+  await f.window.emit("focus");
+  assert.equal(f.nodes.get("progress").value, 0);
+  assert.equal(f.nodes.get("percent").textContent, "0.00%");
+  stop();
+});
