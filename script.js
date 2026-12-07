@@ -108,50 +108,8 @@ function startCountdown(document, window, config, clock = Date.now) {
   };
 }
 
-function setupFullscreen(document) {
-  const button = document.getElementById("fullscreen");
-  const notice = document.getElementById("notice");
-  const root = document.documentElement;
-
-  function syncButton() {
-    const isFullscreen = Boolean(document.fullscreenElement);
-    button.textContent = isFullscreen ? "全画面表示を終了" : "全画面表示";
-    button.setAttribute("aria-pressed", String(isFullscreen));
-  }
-
-  syncButton();
-
-  if (!document.fullscreenEnabled ||
-      typeof root.requestFullscreen !== "function" ||
-      typeof document.exitFullscreen !== "function") {
-    button.disabled = true;
-    notice.textContent = "このブラウザは全画面表示に対応していません。";
-    return;
-  }
-
-  button.addEventListener("click", async function toggleFullscreen() {
-    button.disabled = true;
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else {
-        await root.requestFullscreen();
-      }
-      notice.textContent = "";
-    } catch {
-      notice.textContent = "全画面表示を切り替えられませんでした。";
-    } finally {
-      syncButton();
-      button.disabled = false;
-    }
-  });
-
-  document.addEventListener("fullscreenchange", syncButton);
-}
-
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { calculateCountdown, formatProgress, formatExamDate, startCountdown, setupFullscreen };
+  module.exports = { calculateCountdown, formatProgress, formatExamDate, startCountdown };
 } else {
   startCountdown(document, window, COUNTDOWN_CONFIG);
-  setupFullscreen(document);
 }

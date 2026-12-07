@@ -22,7 +22,7 @@ node --check script.js
 node --test tests/countdown.test.cjs
 ```
 
-Repeat the test command with TZ=Asia/Tokyo, TZ=UTC and TZ=America/Los_Angeles when touching time logic. For browser changes, check rendering, reload, completion and fullscreen in a real browser. No linter or type checker is configured.
+Repeat the test command with TZ=Asia/Tokyo, TZ=UTC and TZ=America/Los_Angeles when touching time logic. For browser changes, check rendering, reload and completion in a real browser. No linter or type checker is configured.
 
 ## References
 

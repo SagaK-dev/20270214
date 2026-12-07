@@ -7,8 +7,7 @@ const {
   calculateCountdown,
   formatProgress,
   formatExamDate,
-  startCountdown,
-  setupFullscreen
+  startCountdown
 } = require("../script.js");
 
 const start = Date.parse(config.start);
@@ -93,15 +92,12 @@ function createFixture() {
   const nodes = new Map();
   for (const id of [
     "days", "hours", "minutes", "seconds", "progress", "percent",
-    "message", "fullscreen", "notice", "target-date", "start-date"
+    "message", "target-date", "start-date"
   ]) {
     nodes.set(id, {
       ...eventTarget(),
       textContent: "",
-      value: 0,
-      disabled: false,
-      attributes: {},
-      setAttribute(name, value) { this.attributes[name] = value; }
+      value: 0
     });
   }
 
@@ -109,10 +105,7 @@ function createFixture() {
   let nextTimerId = 0;
   const document = {
     ...eventTarget(),
-    getElementById: (id) => nodes.get(id),
-    documentElement: {},
-    fullscreenEnabled: false,
-    fullscreenElement: null
+    getElementById: (id) => nodes.get(id)
   };
   const window = {
     ...eventTarget(),
@@ -188,46 +181,6 @@ test("fresh mount calculates the remaining time", () => {
   const stop = startCountdown(f.document, f.window, config, () => target - 12345);
   assert.equal(f.nodes.get("seconds").textContent, "13");
   stop();
-});
-
-test("fullscreen is disabled on unsupported browsers", () => {
-  const f = createFixture();
-  setupFullscreen(f.document);
-  assert.equal(f.nodes.get("fullscreen").disabled, true);
-  assert.ok(f.nodes.get("notice").textContent);
-});
-
-test("fullscreen entry, exit and external exit synchronize the button", async () => {
-  const f = createFixture();
-  const doc = f.document;
-  doc.fullscreenEnabled = true;
-  doc.documentElement.requestFullscreen = async () => {
-    doc.fullscreenElement = doc.documentElement;
-  };
-  doc.exitFullscreen = async () => { doc.fullscreenElement = null; };
-  setupFullscreen(doc);
-  const button = f.nodes.get("fullscreen");
-  await button.emit("click");
-  assert.equal(button.attributes["aria-pressed"], "true");
-  await button.emit("click");
-  assert.equal(button.attributes["aria-pressed"], "false");
-  await button.emit("click");
-  doc.fullscreenElement = null;
-  await doc.emit("fullscreenchange");
-  assert.equal(button.attributes["aria-pressed"], "false");
-});
-
-test("fullscreen rejection restores the control", async () => {
-  const f = createFixture();
-  f.document.fullscreenEnabled = true;
-  f.document.documentElement.requestFullscreen = async () => { throw new Error("Denied"); };
-  f.document.exitFullscreen = async () => {};
-  setupFullscreen(f.document);
-  const button = f.nodes.get("fullscreen");
-  await button.emit("click");
-  assert.equal(button.disabled, false);
-  assert.equal(button.attributes["aria-pressed"], "false");
-  assert.ok(f.nodes.get("notice").textContent);
 });
 
 test("mixed time units preserve their individual values", () => {

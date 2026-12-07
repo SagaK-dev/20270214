@@ -28,3 +28,7 @@ Only remove the unused catch binding; retain fullscreen error reporting, date fo
 Chromium 144.0.7559.96 navigation was blocked by the execution environment for both file and localhost URLs (ERR_BLOCKED_BY_ADMINISTRATOR). Real rendering, fullscreen, reload and cross-browser behavior therefore remain NOT_RUN. Fake DOM tests are not browser integration tests.
 
 GitHub Pages live deployment, device time accuracy, and hosted CI results are not established by these local checks.
+
+## Fullscreen removal
+
+The fullscreen control, implementation, exclusive styles, and three obsolete tests were removed. The remaining countdown and progress behavior is unchanged. The pre-change 17 and post-change 14 test cases passed in a JavaScript execution harness using the retrieved source and substitute Node test/assert modules; native Node.js CI and browser rendering for this change are not yet verified. The previous results above are historical.

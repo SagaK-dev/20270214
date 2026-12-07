@@ -10,7 +10,7 @@
 - 日程出典：[国立高専機構 入試基本情報](https://www.kosen-k.go.jp/marksheet)、[沼津高専 令和8年度学生募集要項 p.5](https://www.numazu-ct.ac.jp/wp-content/uploads/2025/09/r8gakuseiboshuuyoko.pdf#page=10)
 - 経過率＝起算からの経過時間 ÷ 全期間 × 100（0〜100%）。到達までは表示上99.99%以下。
 - 残秒は切り上げ、終了後は0。端末時刻から毎回再計算。
-- 白黒、教科書体優先のローカルフォント、全画面表示（対応ブラウザのみ）。フォント未導入の場合は代替書体。
+- 白黒、教科書体優先のローカルフォント。フォント未導入の場合は代替書体。
 - 外部ライブラリ・サーバー・個人情報収集なし。
 
 ## 使用方法
@@ -31,7 +31,7 @@ Node.js 22 以降で `node --test tests/countdown.test.cjs` を実行する。�
 ## 構成
 
 - `config.js`：試験日時、タイムゾーン、終了文言。日時はここだけを編集する。
-- `script.js`：時間計算、表示、タイマー管理、全画面操作。
+- `script.js`：時間計算、表示、タイマー管理。
 - `index.html` / `style.css`：画面構造とスタイル。
 - `tests/countdown.test.cjs`：計算と模擬DOMのテスト。
 - `TEST_RESULTS.md`：確認済み・未確認事項。
