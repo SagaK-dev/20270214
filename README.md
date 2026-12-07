@@ -25,9 +25,15 @@ Settings → Pages → Source: Deploy from a branch → main → /(root) → Sav
 
 ## テスト
 
-Node.js で `node tests/countdown.test.cjs` を実行。依存パッケージ不要。
+Node.js 22 以降で `node --test tests/countdown.test.cjs` を実行する。追加パッケージ不要。
 結果・未検証範囲は TEST_RESULTS.md を参照。
 
 ## 構成
 
-index.html / style.css / config.js / script.js / tests/countdown.test.cjs / TEST_RESULTS.md / .nojekyll
+- `config.js`：試験日時、タイムゾーン、終了文言。日時はここだけを編集する。
+- `script.js`：時間計算、表示、タイマー管理、全画面操作。
+- `index.html` / `style.css`：画面構造とスタイル。
+- `tests/countdown.test.cjs`：計算と模擬DOMのテスト。
+- `TEST_RESULTS.md`：確認済み・未確認事項。
+
+ビルド工程は不要。ローカルで index.html を直接開くこともできる。
