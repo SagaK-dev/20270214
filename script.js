@@ -138,7 +138,7 @@ function setupFullscreen(document) {
         await root.requestFullscreen();
       }
       notice.textContent = "";
-    } catch (error) {
+    } catch {
       notice.textContent = "全画面表示を切り替えられませんでした。";
     } finally {
       syncButton();
