@@ -26,7 +26,7 @@ Settings → Pages → Source: Deploy from a branch → main → /(root) → Sav
 ## テスト
 
 Node.js 22 以降で `node --test tests/countdown.test.cjs` を実行する。追加パッケージ不要。
-結果・未検証範囲は TEST_RESULTS.md を参照。
+結果・未検証範囲は [TEST_RESULTS.md](TEST_RESULTS.md)、開発規約は [AGENTS.md](AGENTS.md) を参照。
 
 ## 構成
 

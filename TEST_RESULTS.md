@@ -1,38 +1,30 @@
-# テスト・レビュー記録
+# Verification record
 
-## 今回の変更
+Baseline: a53ecc212b7c2c401aa9e55c35594953f5964230
 
-- 日時の表示と計算を config.js に統一。
-- 計算、書式、DOM描画、タイマー管理、全画面操作を分離。
-- タイマー解除とイベント解除を実装。
-- 全画面切替中はボタンを無効化し、成功・失敗のいずれでも復元。
-- HTML/CSSの整形と未使用のfooter規則の削除。
+## Executed locally
 
-## 実行結果
+Node.js v22.16.0. Direct git clone was unavailable (DNS); files were retrieved through the GitHub connector and reconstructed locally. Git blob SHA-1 values matched the baseline for config.js, script.js, tests/countdown.test.cjs, index.html and style.css.
 
-変更予定のJavaScriptとテストをJS実行環境で評価し、Node標準テスト・アサーションの代替ハーネスで以下の15ケースが成功した。実際のNode.jsテストランナーによる実行ではない。
+| Check | Baseline | After change |
+| --- | --- | --- |
+| Node test suite (Asia/Tokyo) | 15/15 | 17/17 |
+| Node test suite (UTC) | 15/15 | 17/17 |
+| Node test suite (America/Los_Angeles) | 15/15 | 17/17 |
+| node --check config.js / script.js | PASS | PASS (script.js; config unchanged) |
 
-- PASS: exam dates have explicit UTC offsets and span 371 days
-- PASS: progress is clamped and proportional to elapsed time
-- PASS: day, hour and minute boundaries
-- PASS: fractional seconds are rounded up
-- PASS: target and later times display zero
-- PASS: invalid timestamp or interval is rejected
-- PASS: progress formatting never reaches 100% early
-- PASS: date labels are generated in JST
-- PASS: initial render, delayed tick and visibility recovery use the clock
-- PASS: focus and pageshow do not register duplicate timers
-- PASS: completion and clock correction update the message
-- PASS: fresh mount calculates the remaining time
-- PASS: fullscreen is disabled on unsupported browsers
-- PASS: fullscreen entry, exit and external exit synchronize the button
-- PASS: fullscreen rejection restores the control
+The new mixed-unit and rendered progress tests extend existing coverage. A temporary mutation setting calculated progress to zero made the new rendered progress test fail (0 !== 50, exit 1); restoring the implementation returned the suite to green.
 
-## 未検証
+Local final blob IDs:
+- script.js: 27ced9de0daf77304a97f70bcf5b91c87d939153
+- tests/countdown.test.cjs: 5086701529f27a0c251dca47500fbbbb72e60929
 
-- Node.jsでの実行: `node --test tests/countdown.test.cjs`
-- 実ブラウザでの再読み込み、バックグラウンド復帰、全画面操作
-- ブラウザ間の互換性、画面幅ごとの描画、フォント、スクリーンリーダー
-- GitHub Pagesの配信と端末時刻の正確性
+## Review decisions
 
-目標日時・起算日時は従来の設定を維持。
+Only remove the unused catch binding; retain fullscreen error reporting, date formatting, validation and timer cancellation. The latter have test coverage or preserve existing contracts. Repeated DOM lookup is not a demonstrated performance problem for this page. Do not refactor for style alone.
+
+## Not verified
+
+Chromium 144.0.7559.96 navigation was blocked by the execution environment for both file and localhost URLs (ERR_BLOCKED_BY_ADMINISTRATOR). Real rendering, fullscreen, reload and cross-browser behavior therefore remain NOT_RUN. Fake DOM tests are not browser integration tests.
+
+GitHub Pages live deployment, device time accuracy, and hosted CI results are not established by these local checks.
